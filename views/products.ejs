@@ -1,0 +1,30 @@
+<%- include('includes/head.ejs') %>
+
+<main>
+    <% if (products.length > 0) { %>
+        <div class="grid">
+            <% for (let product of products) { %>
+            <article class="card product-item">
+                <div class="card__image">
+                    <!-- Добавляем изображение товара -->
+                     <img src="<%= product.imageURL %>" alt="<%= product.name %>">
+                </div>
+                <header class="card__header">
+                    <h1 class="product__title"><%= product.name %></h1>
+                </header>
+                <div class="card__content">
+                    <h2 class="product__price"><%= product.price %></h2>
+                    <p class="product__description"><%= product.description %></p>
+                </div>
+                <div class="card__actions">
+                    <a href="/products/<%= product.id %>" class="btn">Details</a>
+                    </div>
+            </article>
+            <% } %>
+        </div>
+        <% } else { %>
+        <h1>No Products Found!</h1>
+        <% } %>
+</main>
+
+<%- include('includes/end.ejs') %>
